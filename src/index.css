@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Kanit", system-ui, sans-serif;
+  --font-sans: "Kanit", "Fredoka", system-ui, -apple-system, sans-serif;
+  --color-cream: #FFFBF0;
+  --color-meadow: #EEF8E8;
+  --color-meadow-deep: #D8F0CC;
+  --color-leaf: #42A663;
+  --color-leaf-hover: #358C52;
+  --color-leaf-soft: #E5F6E9;
+  --color-butter: #F6C445;
+  --color-butter-soft: #FFF5D6;
+  --color-berry: #E8668C;
+  --color-berry-hover: #D45077;
+  --color-berry-soft: #FDEBF0;
+  --color-soil: #8F6444;
+  --color-soil-wet: #68442B;
+  --color-soil-light: #B88B68;
+  --color-cocoa: #3D3026;
+  --color-cocoa-muted: #705E50;
+  --color-outline: #E8DEC8;
+  --color-sky-soft: #E3F4FC;
+  --color-sky-accent: #3B9EDB;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  70% {
+    transform: scale(1.04) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.1);
+  }
+}
+
+@keyframes waterDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.7);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(1);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerGlow {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-bob {
+  animation: gentleBob 2.4s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-up {
+  animation: floatUpFade 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-water-drop {
+  animation: waterDrop 550ms ease-in forwards;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 1.8s ease-in-out infinite;
+}
+
+.animate-shimmer-glow {
+  animation: shimmerGlow 2s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob,
+  .animate-pop-in,
+  .animate-float-up,
+  .animate-water-drop,
+  .animate-soft-pulse,
+  .animate-shimmer-glow {
+    animation: none;
+  }
+}
